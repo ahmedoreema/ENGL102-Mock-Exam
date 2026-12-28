@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENGL 102 — Final Mock Exam</title>
+<style>
+  :root {
+    --primary: #0f4c81;
+    --primary-2: #0d6e8a;
+    --accent: #0f766e;
+    --bg: #f3f6fa;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --ok: #15803d;
+    --ok-bg: #f0fdf4;
+    --ok-bd: #86efac;
+    --bad: #b91c1c;
+    --bad-bg: #fef2f2;
+    --bad-bd: #fca5a5;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --warn-bd: #fcd34d;
+    --shadow: 0 4px 18px rgba(15, 76, 129, 0.08);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Roboto, Arial, sans-serif;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+  .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  .ltr-block { direction: ltr; text-align: left; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0f4c81 0%, #0d6e8a 100%);
+    color: #fff;
+    padding: 20px 22px;
+    box-shadow: 0 4px 16px rgba(15, 76, 129, 0.18);
+  }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 14px; }
+  .header-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand h1 { margin: 0; font-size: 1.32rem; font-weight: 800; letter-spacing: -0.01em; }
+  .brand p { margin: 3px 0 0; font-size: 0.86rem; opacity: 0.92; }
+  .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill-btn {
+    background: rgba(255,255,255,0.16); color: #fff;
+    border: 1px solid rgba(255,255,255,0.38);
+    border-radius: 999px; padding: 7px 14px;
+    font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    transition: background 0.18s ease, transform 0.12s ease;
+    font-family: inherit;
+  }
+  .pill-btn:hover { background: rgba(255,255,255,0.28); }
+  .pill-btn:active { transform: scale(0.98); }
+
+  /* Sticky Exam Bar */
+  .sticky-bar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    padding: 10px 0;
+  }
+  .sticky-inner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .timer-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 14px; border-radius: 999px;
+    font-weight: 800; font-size: 0.95rem; font-variant-numeric: tabular-nums;
+    background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe;
+  }
+  .timer-chip.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-bd); }
+  .timer-chip.danger { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-bd); animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.65} }
+
+  .sec-jumps { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .sec-jump {
+    background: #f1f5f9; color: var(--text); border: 1px solid var(--border);
+    border-radius: 999px; padding: 5px 11px; font-size: 0.8rem; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: all 0.15s ease;
+  }
+  .sec-jump:hover { background: #e2e8f0; border-color: #cbd5e1; }
+  .sec-jump.done { background: #dcfce7; color: #166534; border-color: #86efac; }
+
+  .bar-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .prog-wrap {
+    margin-top: 8px; height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transition: width 0.25s ease;
+  }
+
+  /* Main & Cards */
+  main { padding: 20px 0 48px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 20px; margin-bottom: 18px;
+  }
+  .hidden { display: none !important; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    border: none; border-radius: 10px; padding: 10px 18px;
+    font-size: 0.92rem; font-weight: 700; cursor: pointer;
+    font-family: inherit; transition: all 0.16s ease;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff;
+    box-shadow: 0 3px 10px rgba(15, 76, 129, 0.22);
+  }
+  .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { filter: brightness(1.08); }
+  .btn-outline {
+    background: #fff; color: var(--primary); border: 1.5px solid #cbd5e1;
+  }
+  .btn-outline:hover { background: #f8fafc; border-color: var(--primary); }
+  .btn-danger { background: var(--bad); color: #fff; }
+  .btn-danger:hover { filter: brightness(1.06); }
+  .btn-sm { padding: 6px 12px; font-size: 0.82rem; border-radius: 8px; }
+
+  /* Landing Screen */
+  .hero-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px; margin: 16px 0;
+  }
+  .bp-box {
+    border: 1px solid var(--border); border-radius: 12px; padding: 14px 12px;
+    text-align: center; background: #f8fafc;
+  }
+  .bp-box .num { font-size: 1.55rem; font-weight: 800; color: var(--primary); line-height: 1.15; }
+  .bp-box .lbl { font-size: 0.82rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
+
+  .mode-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px; margin: 16px 0;
+  }
+  .mode-card {
+    border: 2px solid var(--border); border-radius: 12px; padding: 16px;
+    cursor: pointer; background: #fff; transition: all 0.16s ease;
+    text-align: start;
+  }
+  .mode-card:hover { border-color: #93c5fd; background: #f8fafc; }
+  .mode-card.active {
+    border-color: var(--primary); background: #eff6ff;
+    box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.10);
+  }
+  .mode-card h3 { margin: 0 0 4px; font-size: 1rem; color: var(--primary); }
+  .mode-card p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+
+  .option-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 12px 14px; background: #f8fafc;
+    border: 1px solid var(--border); border-radius: 10px; margin-bottom: 16px;
+  }
+  .toggle-lbl {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.88rem; font-weight: 600; cursor: pointer; user-select: none;
+  }
+  .toggle-lbl input { width: 17px; height: 17px; accent-color: var(--primary); cursor: pointer; }
+  .note-box {
+    background: var(--warn-bg); border: 1px solid var(--warn-bd); color: #78350f;
+    border-radius: 10px; padding: 11px 14px; font-size: 0.85rem; margin-top: 12px;
+  }
+  .best-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #ecfeff; color: #155e75; border: 1px solid #a5f3fc;
+    border-radius: 999px; padding: 5px 12px; font-size: 0.82rem; font-weight: 700;
+  }
+
+  /* Section Headers */
+  .sec-header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; padding-bottom: 12px; margin-bottom: 16px;
+    border-bottom: 2px solid #e2e8f0;
+  }
+  .sec-header h2 { margin: 0; font-size: 1.15rem; color: var(--primary); }
+  .sec-badge {
+    background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe;
+    border-radius: 999px; padding: 3px 12px; font-size: 0.8rem; font-weight: 700;
+  }
+
+  /* Question Cards */
+  .q-card {
+    border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    margin-bottom: 14px; background: #fff; transition: border-color 0.16s ease;
+  }
+  .q-card.flagged { border-color: var(--warn-bd); background: #fffdf5; }
+  .q-card.correct { border-color: var(--ok-bd); background: var(--ok-bg); }
+  .q-card.wrong { border-color: var(--bad-bd); background: var(--bad-bg); }
+  .q-top {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    margin-bottom: 10px;
+  }
+  .q-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 28px; height: 26px; padding: 0 8px; border-radius: 7px;
+    background: #e2e8f0; color: var(--text); font-weight: 800; font-size: 0.82rem;
+    flex-shrink: 0;
+  }
+  .q-text {
+    flex: 1; font-weight: 700; font-size: 0.96rem; color: var(--text);
+    direction: ltr; text-align: left;
+  }
+  .flag-btn {
+    background: transparent; border: 1px solid var(--border); border-radius: 8px;
+    padding: 4px 9px; font-size: 0.78rem; font-weight: 700; color: var(--muted);
+    cursor: pointer; flex-shrink: 0; font-family: inherit;
+  }
+  .flag-btn:hover { background: #f8fafc; color: var(--warn); border-color: var(--warn-bd); }
+  .flag-btn.active { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-bd); }
+
+  .opts-list { display: flex; flex-direction: column; gap: 8px; direction: ltr; text-align: left; }
+  .opt-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 13px; border: 1.5px solid var(--border); border-radius: 10px;
+    background: #fff; cursor: pointer; transition: all 0.14s ease;
+    font-size: 0.92rem;
+  }
+  .opt-item:hover { background: #f8fafc; border-color: #93c5fd; }
+  .opt-item.selected { background: #eff6ff; border-color: var(--primary); font-weight: 600; }
+  .opt-item.is-correct { background: #dcfce7 !important; border-color: var(--ok) !important; color: #14532d; font-weight: 700; }
+  .opt-item.is-wrong { background: #fee2e2 !important; border-color: var(--bad) !important; color: #7f1d1d; }
+  .opt-item input { margin-top: 4px; accent-color: var(--primary); cursor: pointer; }
+  .opt-letter { font-weight: 800; color: var(--primary); min-width: 18px; }
+
+  .q-footer {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: 10px;
+  }
+  .exp-box {
+    margin-top: 10px; padding: 10px 13px; border-radius: 9px;
+    background: #f1f5f9; border-inline-start: 4px solid var(--primary);
+    font-size: 0.86rem; color: #334155;
+  }
+
+  /* Reading Split Layout */
+  .reading-layout {
+    display: grid; grid-template-columns: 1fr; gap: 16px;
+  }
+  @media (min-width: 900px) {
+    .reading-layout { grid-template-columns: 1fr 1.05fr; align-items: start; }
+    .passage-panel { position: sticky; top: 88px; max-height: calc(100vh - 110px); overflow-y: auto; }
+  }
+  .passage-panel {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px; direction: ltr; text-align: left; font-size: 0.92rem; line-height: 1.75;
+  }
+  .passage-panel h3 { margin: 0 0 10px; color: var(--primary); font-size: 1.05rem; }
+  .passage-p { margin: 0 0 11px; }
+  .p-tag {
+    display: inline-block; background: var(--primary); color: #fff;
+    font-size: 0.7rem; font-weight: 800; padding: 1px 6px; border-radius: 4px;
+    margin-right: 6px; vertical-align: middle;
+  }
+
+  /* Writing Tasks */
+  .writing-card {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; margin-bottom: 14px;
+  }
+  .orig-quote {
+    direction: ltr; text-align: left; background: #fff;
+    border-left: 4px solid var(--primary-2); padding: 11px 14px;
+    border-radius: 8px; margin: 10px 0; font-size: 0.93rem;
+  }
+  textarea {
+    width: 100%; min-height: 100px; padding: 12px;
+    border: 1.5px solid #cbd5e1; border-radius: 10px;
+    font-family: inherit; font-size: 0.94rem; line-height: 1.6;
+    direction: ltr; text-align: left; resize: vertical; background: #fff;
+  }
+  textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,76,129,0.12); }
+  .wc-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: 6px; font-size: 0.83rem; font-weight: 700; color: var(--muted);
+  }
+  .wc-badge {
+    padding: 2px 10px; border-radius: 999px; background: #e2e8f0; color: var(--text);
+  }
+  .wc-badge.ok { background: #dcfce7; color: #166534; }
+  .wc-badge.warn { background: var(--warn-bg); color: var(--warn); }
+  .model-box {
+    margin-top: 12px; padding: 13px 15px; border-radius: 10px;
+    background: #ecfeff; border: 1px solid #a5f3fc; color: #164e63;
+    direction: ltr; text-align: left; font-size: 0.9rem;
+  }
+  .rubric-list {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;
+  }
+  .rubric-item {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #fff; border: 1px solid var(--border); border-radius: 8px;
+    padding: 5px 10px; font-size: 0.81rem; cursor: pointer;
+  }
+  .rubric-item input { accent-color: var(--accent); cursor: pointer; }
+
+  /* Results Screen */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px; margin: 16px 0;
+  }
+  .kpi {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px; text-align: center;
+  }
+  .kpi .val { font-size: 1.65rem; font-weight: 800; color: var(--primary); }
+  .kpi .sub { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-top: 3px; }
+  .bar-row { margin-bottom: 12px; }
+  .bar-head { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; }
+  .bar-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.4s ease; }
+  .bar-fill.mid { background: #d97706; }
+  .bar-fill.low { background: #dc2626; }
+
+  .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+  .f-pill {
+    padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border);
+    background: #fff; color: var(--text); font-size: 0.83rem; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+  }
+  .f-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .self-score-box {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+    background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px;
+    padding: 12px 16px; margin-top: 12px;
+  }
+  .self-score-box label { font-size: 0.86rem; font-weight: 700; color: #115e59; display: flex; align-items: center; gap: 6px; }
+  .self-score-box select {
+    padding: 5px 8px; border-radius: 7px; border: 1px solid #5eead4;
+    background: #fff; font-weight: 700; color: var(--text);
+  }
+
+  /* Modal & Navigator Drawer */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.48);
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px; z-index: 100;
+  }
+  .modal {
+    background: #fff; border-radius: 16px; padding: 22px;
+    max-width: 480px; width: 100%; max-height: 85vh; overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+  }
+  .modal h3 { margin: 0 0 8px; color: var(--primary); }
+  .nav-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+    gap: 7px; margin: 14px 0;
+  }
+  .nav-cell {
+    height: 36px; border-radius: 8px; border: 1px solid var(--border);
+    background: #f1f5f9; color: var(--text); font-weight: 800; font-size: 0.8rem;
+    cursor: pointer; font-family: inherit;
+  }
+  .nav-cell.ans { background: #dbeafe; border-color: #60a5fa; color: #1e40af; }
+  .nav-cell.flg { background: var(--warn-bg); border-color: #f59e0b; color: #92400e; }
+  .nav-cell.ok { background: #dcfce7; border-color: var(--ok); color: #166534; }
+  .nav-cell.bad { background: #fee2e2; border-color: var(--bad); color: #991b1b; }
+
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
+    font-size: 0.86rem; font-weight: 700; box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+    z-index: 120;
+  }
+  footer {
+    text-align: center; padding: 18px 14px 28px; color: var(--muted); font-size: 0.8rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container header-row">
+    <div class="brand">
+      <h1 id="hdrTitle">ENGL 102 — Final Mock Exam</h1>
+      <p id="hdrSub">Fall 2026 Study Guide · AWL 5B & 6A · Research Report · MLA · Source Credibility · Reading & Paraphrase</p>
+    </div>
+    <div class="header-actions">
+      <span class="pill-btn" style="cursor:default;opacity:0.9;">Fall 2026</span>
+    </div>
+  </div>
+</header>
+
+<!-- Sticky Exam Toolbar (visible during active exam) -->
+<div class="sticky-bar hidden" id="examBar">
+  <div class="container">
+    <div class="sticky-inner">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="timer-chip" id="timerChip">02:00:00</span>
+        <span id="progLabel" style="font-size:0.84rem;font-weight:700;color:var(--muted);">0 / 42</span>
+      </div>
+      <div class="sec-jumps" id="secJumps"></div>
+      <div class="bar-actions">
+        <button class="btn btn-outline btn-sm" id="navBtn" type="button">Question Map</button>
+        <button class="btn btn-accent btn-sm" id="submitBtn" type="button">Submit Exam</button>
+      </div>
+    </div>
+    <div class="prog-wrap"><div class="prog-fill" id="progFill"></div></div>
+  </div>
+</div>
+
+<main class="container">
+
+  <!-- LANDING SCREEN -->
+  <section id="startScreen">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <div>
+          <h2 style="margin:0;color:var(--primary);" id="welcomeTitle">Full Final Exam Simulation (ENGL 102)</h2>
+          <p style="margin:6px 0 0;color:var(--muted);font-size:0.92rem;" id="welcomeDesc">
+            Mirrors the Fall 2026 Study Guide blueprint using AWL 5B & 6A vocabulary and past exams (Spring 2020 Form B & Final Exam 29093) — with fresh question and option shuffling on each attempt.
+          </p>
+        </div>
+        <span class="best-badge hidden" id="bestBadge"></span>
+      </div>
+
+      <div class="hero-grid">
+        <div class="bp-box"><div class="num">10</div><div class="lbl" id="bpA">Section A: AWL 5B & 6A</div></div>
+        <div class="bp-box"><div class="num">10</div><div class="lbl" id="bpB">Section B: Research Report</div></div>
+        <div class="bp-box"><div class="num">10</div><div class="lbl" id="bpC">Section C: MLA Guidelines</div></div>
+        <div class="bp-box"><div class="num">5</div><div class="lbl" id="bpD">Section D: Credibility</div></div>
+        <div class="bp-box"><div class="num ltr">7 + 2 + 1</div><div class="lbl" id="bpE">Section E: Reading & Writing</div></div>
+      </div>
+
+      <div class="mode-grid">
+        <button type="button" class="mode-card active" data-mode="exam" id="modeExamBtn">
+          <h3 id="modeExamTitle">Timed Exam Mode (2 Hours)</h3>
+          <p id="modeExamDesc">Scores and explanations stay hidden until you submit, simulating real exam conditions.</p>
+        </button>
+        <button type="button" class="mode-card" data-mode="practice" id="modePracBtn">
+          <h3 id="modePracTitle">Practice Mode (Untimed)</h3>
+          <p id="modePracDesc">Check any question immediately with brief explanations and toggle sample writing models anytime.</p>
+        </button>
+      </div>
+
+      <div class="option-row">
+        <div style="display:flex;gap:18px;flex-wrap:wrap;">
+          <label class="toggle-lbl">
+            <input type="checkbox" id="shuffleToggle" checked>
+            <span id="shuffleLbl">Shuffle question & option order</span>
+          </label>
+        </div>
+        <button class="btn btn-primary" id="startBtn" type="button">Start Exam Now</button>
+      </div>
+
+      <div class="note-box" id="bpNote">
+        Note on Section E marks in the Study Guide: the header states 25 marks while the subparts listed sum to 15 (7 reading + 3 paraphrase of two sentences + 5 summary of ~100 words). This simulator auto-grades <strong>42 MCQs</strong> plus flexible self-assessment for the writing tasks.
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVE EXAM SCREEN -->
+  <section id="examScreen" class="hidden">
+    <div id="sectionsMount"></div>
+    <div class="card" style="text-align:center;">
+      <p style="margin:0 0 12px;color:var(--muted);font-size:0.9rem;" id="bottomHint">
+        Review your answers and flagged questions before final submission.
+      </p>
+      <button class="btn btn-accent" id="submitBtnBottom" type="button">Finish &amp; Submit Exam</button>
+    </div>
+  </section>
+
+  <!-- RESULTS SCREEN -->
+  <section id="resultsScreen" class="hidden">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <h2 style="margin:0;color:var(--primary);" id="resTitle">Mock Exam Results & Analysis</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" id="copyScoreBtn" type="button">Copy Score</button>
+          <button class="btn btn-primary btn-sm" id="retakeBtn" type="button">New Attempt (Reshuffle)</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="val" id="kpiScore">0 / 42</div><div class="sub" id="kpiScoreLbl">Auto-Graded Score (MCQ)</div></div>
+        <div class="kpi"><div class="val" id="kpiPct">0%</div><div class="sub" id="kpiPctLbl">Percentage</div></div>
+        <div class="kpi"><div class="val" id="kpiTime">00:00</div><div class="sub" id="kpiTimeLbl">Time Spent</div></div>
+        <div class="kpi"><div class="val" id="kpiTotal50">0 / 50</div><div class="sub" id="kpiTotalLbl">Total w/ Writing Self-Score</div></div>
+      </div>
+
+      <div class="self-score-box">
+        <span style="font-weight:800;font-size:0.88rem;color:#0f766e;" id="selfTitle">Writing Self-Assessment:</span>
+        <label>
+          <span id="selfParaLbl">Paraphrase (out of 3):</span>
+          <select id="selfPara">
+            <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+          </select>
+        </label>
+        <label>
+          <span id="selfSumLbl">Summary 100w (out of 5):</span>
+          <select id="selfSum">
+            <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+          </select>
+        </label>
+      </div>
+
+      <h3 style="margin:20px 0 10px;color:var(--primary);font-size:1rem;" id="breakdownTitle">Performance by Section</h3>
+      <div id="breakdownMount"></div>
+
+      <div class="filter-pills">
+        <button class="f-pill active" data-filter="all" type="button" id="fltAll">All</button>
+        <button class="f-pill" data-filter="wrong" type="button" id="fltWrong">Wrong Only</button>
+        <button class="f-pill" data-filter="flagged" type="button" id="fltFlag">Flagged Only</button>
+      </div>
+    </div>
+
+    <div id="reviewMount"></div>
+  </section>
+
+</main>
+
+<!-- Confirmation Modal -->
+<div class="modal-backdrop hidden" id="confirmModal">
+  <div class="modal">
+    <h3 id="cmTitle">Confirm Exam Submission</h3>
+    <p id="cmBody" style="color:var(--muted);font-size:0.93rem;margin:0 0 16px;"></p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+      <button class="btn btn-outline btn-sm" id="cmCancel" type="button">Back to Review</button>
+      <button class="btn btn-accent btn-sm" id="cmConfirm" type="button">Submit & View Score</button>
+    </div>
+  </div>
+</div>
+
+<!-- Question Navigator Modal -->
+<div class="modal-backdrop hidden" id="navModal">
+  <div class="modal">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <h3 id="nmTitle" style="margin:0;">Question Map (42 Questions)</h3>
+      <button class="btn btn-outline btn-sm" id="nmClose" type="button">Close</button>
+    </div>
+    <p style="margin:6px 0 0;font-size:0.8rem;color:var(--muted);" id="nmLegend">
+      Blue: Answered · Yellow: Flagged · Gray: Unanswered
+    </p>
+    <div class="nav-grid" id="navGrid"></div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<footer id="footerTxt" dir="ltr">
+  ENGL 102 Mock Exam · Built from Fall 2026 Study Guide, AWL 5B & 6A, Spring 2020 Form B & Final Exam 29093 · Runs locally in your browser (no data sent anywhere).
+</footer>
+
+<script>
+const STORAGE_KEY = "engl102_mock_exam_v1";
+
+/* =========================================================
+   DATA BANK (Grounded in uploaded ENGL 102 files)
+   ========================================================= */
+const FEEDBACK_PARAS = [
+  "Your manager stops you and says she needs to have a word about your performance in the recent project. You worry about it all weekend, wondering what you might have done wrong. When you step into her office on Monday morning she begins by praising you for the good work you've done on the project, and you wonder if this is the obligatory praise that starts off the typical 'feedback sandwich'. You know how the feedback sandwich goes: say something nice, say what you really want to say, say something nice again.",
+  "In an attempt to inject some positivity into their feedback, many managers rely on sandwiching negative feedback between two positive comments. However, when feedback becomes such a routine, employees can start to perceive positive feedback as simply a form of sugarcoating the negatives, thus diminishing its value. Instead, positive feedback should not simply be seen as something to cushion the negative, but should be delivered so as to reinforce and encourage good performance. Below are three tips to help you make positive feedback count.",
+  "1. Don't always follow positive feedback with negative feedback: When positive and negative feedback always appear to go hand in hand, the positives can become devalued and ignored. Ensure there are times when positive feedback is given for its own sake and resist the temptation to offer constructive criticism.",
+  "2. Cultivate a 'growth mindset': Psychologist and 'growth mindset' proponent Carol Dweck spoke of the plasticity of the brain and our ability to develop skills and talents that we might not have been good at to start with. Many of us tend to focus our praise on the end result and seemingly innate talents, e.g. 'You really have an eye for details' or 'You have a real talent for organizing events'. However, research suggests that by focusing on the process of how things are done – praising effort, experimentation and problem-solving strategies – we can encourage the development of new skills and the continued honing of talents.",
+  "3. Create a culture of offering positive feedback: Make giving positive feedback part of your team/department/company culture. Don't just wait for special moments like appraisals to give feedback. Offer informal positive feedback when making small talk or when walking down a corridor. Feedback doesn't have to only come from the higher ranks either. Encourage peer feedback among team members and colleagues and actively ask them for positive comments on each other's performances on tasks.",
+  "It might take time to counter the effects of an environment where there is a cynical view of positive feedback, but in the long run, by embracing positive feedback, you can not only enhance working performance but also enrich the quality of life in the workplace."
+];
+
+const BANK_A_VOCAB = [
+  { q: "Choose the closest synonym for 'fundamental':", opts: ["essential", "temporary", "abstract", "minor"], ans: 0, exp: "fundamental = basic / essential." },
+  { q: "Coastal towns have mild winters, ______ inland valleys often freeze.", opts: ["whereas", "furthermore", "prime", "stable"], ans: 0, exp: "whereas = while / in contrast (shows contrast)." },
+  { q: "Which is the noun form of 'accurate'?", opts: ["accuracy", "accurately", "accurateness", "accurated"], ans: 0, exp: "accurate (adj) → accuracy (n) → accurately (adv)." },
+  { q: "Every external statistic must be properly ______ in the bibliography.", opts: ["cited", "attached", "modified", "declined"], ans: 0, exp: "cited = credited / referenced as a source." },
+  { q: "The sample size was small; ______, the results showed a clear trend.", opts: ["nevertheless", "moreover", "whereas", "prime"], ans: 0, exp: "nevertheless = however / in spite of that." },
+  { q: "What is the antonym of 'stability' (from Spring 2020 exam)?", opts: ["fluctuation", "ratio", "diversity", "logic"], ans: 0, exp: "Stability (steady state) is the opposite of fluctuation (frequent change)." },
+  { q: "Which word means 'make a process easier'?", opts: ["facilitate", "challenge", "decline", "conflict"], ans: 0, exp: "facilitate = make an action or process easier." },
+  { q: "Choose the noun form of 'transform':", opts: ["transformation", "transforming", "transformative", "transformed"], ans: 0, exp: "transform (v) → transformation (n)." },
+  { q: "The study questions the common ______ that multitasking increases focus.", opts: ["notion", "bond", "clause", "ministry"], ans: 0, exp: "notion = a widely held belief or concept." },
+  { q: "Rainfall this April was double the ______ month.", opts: ["preceding", "liberal", "capable", "subsidiary"], ans: 0, exp: "preceding = coming immediately before in time or order." },
+  { q: "Choose the antonym of 'bias' (from Spring 2020 exam):", opts: ["fairness", "utility", "scope", "revenue"], ans: 0, exp: "Bias (unfair leaning) is the opposite of fairness (impartiality)." },
+  { q: "Which adjective form matches 'capability'?", opts: ["capable", "capably", "capacity", "capabilize"], ans: 0, exp: "capability (n) → capable (adj)." },
+  { q: "Which word means 'give up or refuse to accept' or 'become smaller in amount'?", opts: ["decline", "enhance", "allocate", "generate"], ans: 0, exp: "decline = become smaller or refuse to accept." },
+  { q: "Choose the correct word form: The committee has the ______ to approve new courses.", opts: ["authority", "authoritative", "authoritatively", "authorizing"], ans: 0, exp: "A noun is required after 'the': authority (n)." },
+  { q: "The researcher tried to ______ the main causes of student burnout.", opts: ["identify", "identical", "identity", "identically"], ans: 0, exp: "A base verb is required after 'to': identify (v)." }
+];
+
+const BANK_B_RESEARCH = [
+  { q: "Where should the thesis statement appear in a research report?", opts: ["At the end of the introduction", "In the Works Cited page", "Inside a footnote", "As the first sentence of the conclusion"], ans: 0, exp: "The thesis statement usually appears at the end of the introduction." },
+  { q: "Which is a STRONG thesis statement?", opts: ["Blended learning improves student retention by combining flexibility with live feedback.", "This report is about online learning.", "Is online learning better?", "Many students use laptops today."], ans: 0, exp: "A strong thesis is specific and arguable — not a question or broad announcement." },
+  { q: "In a formal outline, what follows Roman numeral 'I.'?", opts: ["Capital letters (A, B, C)", "Bullets only", "Page numbers", "URLs"], ans: 0, exp: "Standard formal outline order: I → A → 1 → a." },
+  { q: "Which domain is generally MOST reliable for academic research?", opts: [".edu and .gov", ".com personal blogs", "Anonymous forums", "Social media comments"], ans: 0, exp: "Academic (.edu) and government (.gov) domains are generally most reliable." },
+  { q: "Which tone is appropriate in a formal research report?", opts: ["Objective, third-person academic tone", "Casual slang with 'I think'", "Exclamation marks for emphasis", "Emotional storytelling only"], ans: 0, exp: "Formal research reports use an objective, third-person academic tone." },
+  { q: "Which Boolean operator NARROWS search results?", opts: ["AND", "OR", "ALSO", "PLUS"], ans: 0, exp: "The Boolean operator AND narrows results to items containing both terms." },
+  { q: "What is a PRIMARY source?", opts: ["Original survey data or firsthand study", "A textbook summarizing old studies", "A blog post reviewing a book", "An encyclopedia entry"], ans: 0, exp: "A primary source provides original data or firsthand research." },
+  { q: "Parallelism in an outline means:", opts: ["Matching grammatical structure at the same level", "Writing every line the same length", "Using only one source", "Repeating the thesis five times"], ans: 0, exp: "Parallelism means items at the same outline level share the same grammatical form." },
+  { q: "Which Boolean operator BROADENS search results by including synonyms?", opts: ["OR", "AND", "NOT", "ONLY"], ans: 0, exp: "The Boolean operator OR broadens results to include either term." },
+  { q: "What is the main purpose of an outline before drafting a research report?", opts: ["To organize main ideas and supporting evidence logically", "To replace the Works Cited page", "To add random quotes at the end", "To count final word limits only"], ans: 0, exp: "An outline logically organizes main ideas and evidence before drafting." }
+];
+
+const BANK_C_MLA = [
+  { q: "Which in-text citation follows MLA style correctly?", opts: ["(Roell 6).", "(Roell, 6).", "(Kelly Roell, p. 6).", "(Roell, 2019, p. 6)."], ans: 0, exp: "MLA in-text format: author's last name + space + page number (no comma), period after parentheses." },
+  { q: "What is the correct heading for the MLA reference page?", opts: ["Works Cited", "Work Cited", "Bibliography List", "Sources Used"], ans: 0, exp: "The correct MLA reference page title is always plural: Works Cited." },
+  { q: "How should an author's name appear in Works Cited?", opts: ["Roell, Kelly.", "Kelly Roell.", "Roell Kelly.", "K. Roell."], ans: 0, exp: "Format: Last Name, First Name." },
+  { q: "How are entries arranged on a Works Cited page?", opts: ["Alphabetically by author's last name", "By publication date (newest first)", "By order of URL length", "By page count"], ans: 0, exp: "Entries are alphabetized by the author's last name." },
+  { q: "Which alignment and indentation are required in Works Cited?", opts: ["Left-aligned with hanging indent", "Centered all lines", "Right-aligned", "Justified with first-line indent"], ans: 0, exp: "Left-aligned with a hanging indent on subsequent lines." },
+  { q: "How should article titles be formatted in MLA?", opts: ["Inside quotation marks", "In all capital letters", "Underlined only", "In bold only"], ans: 0, exp: "Article titles go in quotation marks; website or journal titles are italicized." },
+  { q: "Which date format is correct in MLA Works Cited?", opts: ["10 Mar. 2019", "03/10/2019", "March 10th, 2019", "2019-10-03"], ans: 0, exp: "MLA date format: Day Abbreviated-Month Year (e.g., 10 Mar. 2019)." },
+  { q: "In Q24 of Final Exam 29093, what is missing in entry #5 ('Lava, Neil. ... Mayfield. www.webmd.com...')?", opts: ["Publication date", "Author name", "Article title", "URL"], ans: 0, exp: "Entry #5 in Final Exam 29093 (Q24) was missing the publication date." },
+  { q: "How do you cite an online source in-text when NO author name is available?", opts: ["Shortened article title in quotation marks + page if available", "(Anonymous, 2026)", "(www.site.com)", "Omit the citation completely"], ans: 0, exp: "When no author is listed, use a shortened article title in quotation marks." },
+  { q: "In MLA format, what punctuation ends every complete Works Cited entry?", opts: ["A period (.)", "A comma (,)", "A semicolon (;)", "No punctuation"], ans: 0, exp: "Every complete Works Cited entry ends with a period." }
+];
+
+const BANK_D_CRED = [
+  { q: "Why is Kelly Roell considered a reliable author in the Spring 2020 exam?", opts: ["She holds a master's degree in English education and authored 'Ace the ACT'", "Her article has no date", "It was posted on a random forum", "The title has numbers"], ans: 0, exp: "Her master's degree in English education and published book support her authority." },
+  { q: "Which clue suggests a source is BIASED?", opts: ["It promotes selling one company's product without data", "It cites peer-reviewed studies", "It lists multiple viewpoints", "It is published by a university"], ans: 0, exp: "A commercial or promotional purpose without evidence signals bias." },
+  { q: "What does 'Currency' evaluate in source credibility?", opts: ["How recent or updated the publication date is", "How much the book costs", "Whether it is written in English", "The author's hometown"], ans: 0, exp: "Currency evaluates how recent and up to date a source is." },
+  { q: "A 2024 peer-reviewed article on AI ethics vs a 2011 blog post on AI: which is stronger on Currency?", opts: ["The 2024 peer-reviewed article", "The 2011 blog post", "Both are equal", "Neither has currency"], ans: 0, exp: "Technology and science topics require recent, peer-reviewed sources." },
+  { q: "Which feature helps verify 'Accuracy'?", opts: ["Inline citations and a Works Cited / References list", "Bright colorful fonts", "Short paragraphs only", "No author name"], ans: 0, exp: "Inline citations and reference lists help verify accuracy." },
+  { q: "An article with NO author and NO publication date should be:", opts: ["Avoided or verified with another credible source", "Used as the primary source", "Cited as (Unknown, 2026)", "Copied directly"], ans: 0, exp: "Missing both author and publication date significantly weakens credibility." }
+];
+
+const BANK_E_READING = [
+  { q: "1. What is the BEST title (Main Idea) for this article?", opts: ["The power of positive feedback", "The power of a growth mindset", "The power of positive thinking", "The power of the feedback sandwich"], ans: 0, exp: "The main idea centers on making positive feedback genuine and effective at work." },
+  { q: "2. What does the 'feedback sandwich' involve? (Paragraph 1–2)", opts: ["Giving negative feedback between two positive comments", "Giving positive feedback with no criticism", "Creating a peer-feedback culture", "Devaluing workplace appraisals"], ans: 0, exp: "Paragraphs 1–2 define it as placing negative feedback between two positive comments." },
+  { q: "3. According to the writer, the 'feedback sandwich' fails mainly because it...", opts: ["becomes too predictable and makes positive comments seem insincere.", "makes employees refuse to attend meetings.", "prevents managers from doing appraisals.", "only praises effort instead of results."], ans: 0, exp: "When it becomes routine, employees view praise as merely sugarcoating negatives." },
+  { q: "4. Matching idea — Paragraph 4 ('growth mindset') suggests praising:", opts: ["effort, experimentation, and problem-solving strategies.", "only innate talents and the final result.", "employees exclusively during annual appraisals.", "negative outcomes as often as possible."], ans: 0, exp: "Paragraph 4 emphasizes praising effort, experimentation, and strategies over innate talent." },
+  { q: "5. What can be inferred about informal peer feedback in Paragraph 5?", opts: ["Feedback does not need to come solely from managers or formal meetings.", "Only senior directors are qualified to offer positive comments.", "Corridor small talk should never include work comments.", "Appraisals should be banned completely."], ans: 0, exp: "Paragraph 5 encourages peer feedback and informal everyday comments beyond managers." },
+  { q: "6. True / False / Not Given: 'Carol Dweck works at Harvard University.'", opts: ["Not Given", "True", "False", "Opinion"], ans: 0, exp: "The passage does not mention where Carol Dweck works, so the answer is Not Given." },
+  { q: "7. Fact vs Opinion: Which statement from the article is closer to an OPINION?", opts: ["Embracing positive feedback enriches the quality of life in the workplace.", "Carol Dweck spoke about the plasticity of the brain.", "The manager begins the Monday meeting by praising your work.", "The article lists three numbered tips for feedback."], ans: 0, exp: "'Enrich the quality of life' expresses a value judgment/opinion, whereas the others state facts or described events." }
+];
+
+const WRITING_PROMPTS = {
+  p1: {
+    orig: "When positive and negative feedback always appear to go hand in hand, the positives can become devalued and ignored.",
+    model: "Pairing praise with criticism on every occasion often causes employees to overlook the encouraging remarks and doubt their sincerity (Feedback 1)."
+  },
+  p2: {
+    orig: "By focusing on the process of how things are done – praising effort, experimentation and problem-solving strategies – we can encourage the development of new skills.",
+    model: "Rewarding workers for their hard work, willingness to test ideas, and approaches to solving issues helps foster ongoing skill growth (Feedback 2)."
+  },
+  summary: {
+    prompt: "Summarize the 'Feedback' article in about 100 words using your own words and include an in-text citation.",
+    model: "Many managers rely on the 'feedback sandwich' by placing criticism between two compliments. However, this routine makes employees view praise as merely a way to soften negative news. To make positive feedback meaningful, the article recommends three strategies. First, offer praise on its own without always adding criticism. Second, encourage a 'growth mindset' by applauding effort, experimentation, and problem-solving rather than innate talent alone. Finally, build a workplace culture where informal and peer feedback happen regularly, not only during formal appraisals. Over time, genuine positive feedback boosts both performance and workplace quality of life (Feedback 1)."
+  }
+};
+
+/* =========================================================
+   UI TRANSLATIONS (AR / EN)
+   ========================================================= */
+const I18N = {
+  en: {
+    hdrTitle: "ENGL 102 — Final Mock Exam",
+    hdrSub: "Fall 2026 Study Guide · AWL 5B & 6A · Research Report · MLA · Source Credibility · Reading & Paraphrase",
+    welcomeTitle: "Full Final Exam Simulation (ENGL 102)",
+    welcomeDesc: "Mirrors the Fall 2026 Study Guide blueprint using AWL 5B & 6A vocabulary and past exams (Spring 2020 Form B & Final Exam 29093) — with fresh question and option shuffling on each attempt.",
+    bpA: "Section A: AWL 5B & 6A Vocab",
+    bpB: "Section B: Research Report",
+    bpC: "Section C: MLA Guidelines",
+    bpD: "Section D: Source Credibility",
+    bpE: "Section E: Reading & Writing",
+    modeExamTitle: "Timed Exam Mode (2 Hours)",
+    modeExamDesc: "Scores and explanations stay hidden until you submit, simulating real exam conditions.",
+    modePracTitle: "Practice Mode (Untimed)",
+    modePracDesc: "Check any question immediately with brief explanations and toggle sample writing models anytime.",
+    shuffleLbl: "Shuffle question & option order",
+    startBtn: "Start Exam Now",
+    bpNote: "Note on Section E marks in the Study Guide: the header states 25 marks while the subparts listed sum to 15 (7 reading + 3 paraphrase of two sentences + 5 summary of ~100 words). This simulator auto-grades <strong>42 MCQs</strong> plus flexible self-assessment for the writing tasks.",
+    navBtn: "Question Map",
+    submitBtn: "Submit Exam",
+    bottomHint: "Review your answers and flagged questions before final submission.",
+    submitBtnBottom: "Finish & Submit Exam",
+    flag: "Flag",
+    flagged: "Flagged",
+    checkBtn: "Check",
+    resTitle: "Mock Exam Results & Analysis",
+    copyScoreBtn: "Copy Score",
+    retakeBtn: "New Attempt (Reshuffle)",
+    kpiScoreLbl: "Auto-Graded Score (MCQ)",
+    kpiPctLbl: "Percentage",
+    kpiTimeLbl: "Time Spent",
+    kpiTotalLbl: "Total w/ Writing Self-Score",
+    selfTitle: "Writing Self-Assessment:",
+    selfParaLbl: "Paraphrase (out of 3):",
+    selfSumLbl: "Summary 100w (out of 5):",
+    breakdownTitle: "Performance by Section",
+    fltAll: "All",
+    fltWrong: "Wrong Only",
+    fltFlag: "Flagged Only",
+    cmTitle: "Confirm Exam Submission",
+    cmCancel: "Back to Review",
+    cmConfirm: "Submit & View Score",
+    nmTitle: "Question Map (42 Questions)",
+    nmClose: "Close",
+    nmLegend: "Blue: Answered · Yellow: Flagged · Gray: Unanswered",
+    bestScorePrefix: "Best saved score: ",
+    showModel: "Show Model Answer",
+    hideModel: "Hide Model",
+    copied: "Score summary copied!",
+    practiceNoTimer: "Practice Mode"
+  }
+};
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let lang = "en";
+let mode = "exam";
+let questions = [];
+let answers = {};
+let checked = {};
+let flagged = {};
+let timerId = null;
+let secondsLeft = 7200;
+let startTimestamp = 0;
+let submitted = false;
+let currentFilter = "all";
+let writingText = { p1: "", p2: "", summary: "" };
+let modelShown = { p1: false, p2: false, summary: false };
+let lastAutoScore = 0;
+let lastElapsed = 0;
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function countWords(txt) {
+  const clean = txt.trim();
+  return clean ? clean.split(/\s+/).length : 0;
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.remove("hidden");
+  clearTimeout(showToast._tid);
+  showToast._tid = setTimeout(() => t.classList.add("hidden"), 2300);
+}
+
+function loadBest() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+
+function saveBest(score, total) {
+  try {
+    const prev = loadBest();
+    if (!prev || score >= prev.score) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ score, total, date: new Date().toLocaleDateString() }));
+    }
+  } catch (e) {}
+}
+
+function updateBestBadge() {
+  const b = loadBest();
+  const el = document.getElementById("bestBadge");
+  if (b && el) {
+    el.textContent = I18N.en.bestScorePrefix + b.score + " / " + b.total;
+    el.classList.remove("hidden");
+  }
+}
+
+/* =========================================================
+   BUILD EXAM SET (10 + 10 + 10 + 5 + 7 = 42 MCQs)
+   ========================================================= */
+function prepareQuestions() {
+  const doShuffle = document.getElementById("shuffleToggle").checked;
+  const pick = (pool, n, secKey, secLabel) => {
+    const chosen = doShuffle ? shuffle(pool).slice(0, n) : pool.slice(0, n);
+    return chosen.map((item) => {
+      const tagged = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      const finalOpts = doShuffle ? shuffle(tagged) : tagged;
+      return {
+        sec: secKey,
+        secLabel,
+        q: item.q,
+        opts: finalOpts.map(o => o.text),
+        ans: finalOpts.findIndex(o => o.isCorrect),
+        exp: item.exp || ""
+      };
+    });
+  };
+
+  const list = [
+    ...pick(BANK_A_VOCAB, 10, "A", "Section A: Vocabulary (AWL 5B & 6A)"),
+    ...pick(BANK_B_RESEARCH, 10, "B", "Section B: Research Report"),
+    ...pick(BANK_C_MLA, 10, "C", "Section C: MLA Guidelines"),
+    ...pick(BANK_D_CRED, 5, "D", "Section D: Source Credibility"),
+    ...BANK_E_READING.map((item) => {
+      const tagged = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      const finalOpts = doShuffle ? shuffle(tagged) : tagged;
+      return {
+        sec: "E",
+        secLabel: "Section E: Reading Comprehension",
+        q: item.q,
+        opts: finalOpts.map(o => o.text),
+        ans: finalOpts.findIndex(o => o.isCorrect),
+        exp: item.exp || ""
+      };
+    })
+  ];
+
+  questions = list.map((item, idx) => ({ ...item, id: idx }));
+}
+
+/* =========================================================
+   TIMER
+   ========================================================= */
+function formatTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  return [h, m, r].map(v => String(v).padStart(2, "0")).join(":");
+}
+
+function startTimer() {
+  stopTimer();
+  const chip = document.getElementById("timerChip");
+  if (mode === "practice") {
+    chip.textContent = I18N.en.practiceNoTimer;
+    chip.className = "timer-chip";
+    startTimestamp = Date.now();
+    return;
+  }
+  secondsLeft = 7200;
+  startTimestamp = Date.now();
+  const tick = () => {
+    chip.textContent = formatTime(secondsLeft);
+    chip.className = "timer-chip" + (secondsLeft <= 300 ? " danger" : secondsLeft <= 900 ? " warn" : "");
+    if (secondsLeft <= 0) {
+      stopTimer();
+      finalizeExam();
+      return;
+    }
+    secondsLeft--;
+  };
+  tick();
+  timerId = setInterval(tick, 1000);
+}
+
+function stopTimer() {
+  if (timerId) {
+    clearInterval(timerId);
+    timerId = null;
+  }
+}
+
+/* =========================================================
+   RENDERING
+   ========================================================= */
+function renderExam() {
+  const mount = document.getElementById("sectionsMount");
+  const groups = [
+    { key: "A", title: "Section A — Vocabulary (AWL 5B, 6A & Word Forms)", badge: "10 Questions · 10 Marks" },
+    { key: "B", title: "Section B — Research Report: Techniques & Procedures", badge: "10 Questions · 10 Marks" },
+    { key: "C", title: "Section C — MLA Guidelines & Works Cited", badge: "10 Questions · 10 Marks" },
+    { key: "D", title: "Section D — Source Credibility", badge: "5 Questions · 5 Marks" },
+    { key: "E", title: "Section E — Reading Comprehension, Paraphrase & Summary", badge: "7 MCQs + 2 Paraphrases + 100w Summary" }
+  ];
+
+  // Jump pills
+  document.getElementById("secJumps").innerHTML = groups.map(g =>
+    `<button type="button" class="sec-jump" data-jump="sec-${g.key}" id="jump-${g.key}">${g.key}</button>`
+  ).join("");
+
+  let html = "";
+  groups.forEach(g => {
+    const qs = questions.filter(q => q.sec === g.key);
+    html += `<div class="card" id="sec-${g.key}">
+      <div class="sec-header">
+        <h2><span class="ltr">${g.title}</span></h2>
+        <span class="sec-badge ltr">${g.badge}</span>
+      </div>`;
+
+    if (g.key === "E") {
+      html += `<div class="reading-layout">
+        <div class="passage-panel">
+          <h3>Reading Passage: “Feedback”</h3>
+          ${FEEDBACK_PARAS.map((p, i) => `<p class="passage-p"><span class="p-tag">¶${i+1}</span>${escapeHtml(p)}</p>`).join("")}
+        </div>
+        <div>
+          ${qs.map(renderQuestionCard).join("")}
+        </div>
+      </div>`;
+
+      // Part 2 & 3 Writing Tasks
+      html += `<div style="margin-top:22px;">
+        <div class="writing-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong style="color:var(--primary);"><span class="ltr">Part 2 — Paraphrase Sentence 1 (1.5 Marks)</span></strong>
+            ${mode === "practice" ? `<button type="button" class="btn btn-outline btn-sm" data-model="p1">${modelShown.p1 ? I18N.en.hideModel : I18N.en.showModel}</button>` : ""}
+          </div>
+          <div class="orig-quote">${escapeHtml(WRITING_PROMPTS.p1.orig)}</div>
+          <textarea id="txt-p1" placeholder="Write your paraphrase in your own words with an in-text citation...">${escapeHtml(writingText.p1)}</textarea>
+          <div class="wc-row">
+            <span>Word count: <span class="wc-badge" id="wc-p1">0</span></span>
+            <span class="ltr" style="font-size:0.78rem;">Check: new synonyms · new structure · exact meaning</span>
+          </div>
+          <div class="model-box ${modelShown.p1 ? "" : "hidden"}" id="model-p1">
+            <strong>Model Paraphrase:</strong> ${escapeHtml(WRITING_PROMPTS.p1.model)}
+          </div>
+        </div>
+
+        <div class="writing-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong style="color:var(--primary);"><span class="ltr">Part 2 — Paraphrase Sentence 2 (1.5 Marks)</span></strong>
+            ${mode === "practice" ? `<button type="button" class="btn btn-outline btn-sm" data-model="p2">${modelShown.p2 ? I18N.en.hideModel : I18N.en.showModel}</button>` : ""}
+          </div>
+          <div class="orig-quote">${escapeHtml(WRITING_PROMPTS.p2.orig)}</div>
+          <textarea id="txt-p2" placeholder="Write your paraphrase in your own words with an in-text citation...">${escapeHtml(writingText.p2)}</textarea>
+          <div class="wc-row">
+            <span>Word count: <span class="wc-badge" id="wc-p2">0</span></span>
+            <span class="ltr" style="font-size:0.78rem;">Check: new synonyms · new structure · exact meaning</span>
+          </div>
+          <div class="model-box ${modelShown.p2 ? "" : "hidden"}" id="model-p2">
+            <strong>Model Paraphrase:</strong> ${escapeHtml(WRITING_PROMPTS.p2.model)}
+          </div>
+        </div>
+
+        <div class="writing-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong style="color:var(--primary);"><span class="ltr">Part 3 — Summary Paraphrase (~100 Words · 5 Marks)</span></strong>
+            ${mode === "practice" ? `<button type="button" class="btn btn-outline btn-sm" data-model="summary">${modelShown.summary ? I18N.en.hideModel : I18N.en.showModel}</button>` : ""}
+          </div>
+          <p style="margin:6px 0 8px;font-size:0.88rem;color:var(--muted);direction:ltr;text-align:left;">${escapeHtml(WRITING_PROMPTS.summary.prompt)}</p>
+          <textarea id="txt-summary" style="min-height:145px;" placeholder="Summarize the main ideas of the 'Feedback' article in ~100 words...">${escapeHtml(writingText.summary)}</textarea>
+          <div class="wc-row">
+            <span>Word count: <span class="wc-badge" id="wc-summary">0</span> <span style="font-weight:600;">(Target: 85–115 words)</span></span>
+          </div>
+          <div class="rubric-list">
+            <label class="rubric-item"><input type="checkbox"> <span>Main ideas only</span></label>
+            <label class="rubric-item"><input type="checkbox"> <span>Own words</span></label>
+            <label class="rubric-item"><input type="checkbox"> <span>~100 words</span></label>
+            <label class="rubric-item"><input type="checkbox"> <span>In-text citation</span></label>
+          </div>
+          <div class="model-box ${modelShown.summary ? "" : "hidden"}" id="model-summary">
+            <strong>Sample Summary (~100 words):</strong><br>${escapeHtml(WRITING_PROMPTS.summary.model)}
+          </div>
+        </div>
+      </div>`;
+    } else {
+      html += qs.map(renderQuestionCard).join("");
+    }
+    html += `</div>`;
+  });
+
+  mount.innerHTML = html;
+  updateProgress();
+  ["p1", "p2", "summary"].forEach(updateWordCount);
+}
+
+function renderQuestionCard(qObj) {
+  const letters = ["A", "B", "C", "D"];
+  const picked = answers[qObj.id];
+  const isFlag = !!flagged[qObj.id];
+  const showState = mode === "practice" && !!checked[qObj.id];
+  const isCorrect = picked === qObj.ans;
+
+  let cardCls = "q-card";
+  if (showState) cardCls += isCorrect ? " correct" : " wrong";
+  else if (isFlag) cardCls += " flagged";
+
+  return `<div class="${cardCls}" id="qcard-${qObj.id}">
+    <div class="q-top">
+      <span class="q-num">${qObj.id + 1}</span>
+      <div class="q-text">${escapeHtml(qObj.q)}</div>
+      <button type="button" class="flag-btn ${isFlag ? "active" : ""}" data-flag="${qObj.id}">${isFlag ? I18N.en.flagged : I18N.en.flag}</button>
+    </div>
+    <div class="opts-list">
+      ${qObj.opts.map((opt, idx) => {
+        let cls = "opt-item";
+        if (picked === idx) cls += " selected";
+        if (showState) {
+          if (idx === qObj.ans) cls += " is-correct";
+          else if (picked === idx && idx !== qObj.ans) cls += " is-wrong";
+        }
+        return `<label class="${cls}" data-qid="${qObj.id}" data-oid="${idx}">
+          <input type="radio" name="q_${qObj.id}" value="${idx}" ${picked === idx ? "checked" : ""}>
+          <span class="opt-letter">${letters[idx]}.</span>
+          <span>${escapeHtml(opt)}</span>
+        </label>`;
+      }).join("")}
+    </div>
+    ${mode === "practice" ? `<div class="q-footer">
+      <button type="button" class="btn btn-outline btn-sm" data-check="${qObj.id}">${I18N.en.checkBtn}</button>
+    </div>` : ""}
+    ${showState ? `<div class="exp-box">${isCorrect ? "✓ " : "✗ "}${escapeHtml(qObj.exp || "")}</div>` : ""}
+  </div>`;
+}
+
+function rerenderSingleQuestion(qid) {
+  const qObj = questions[qid];
+  const el = document.getElementById("qcard-" + qid);
+  if (!el || !qObj) return;
+  const wrapper = document.createElement("div");
+  wrapper.innerHTML = renderQuestionCard(qObj);
+  el.replaceWith(wrapper.firstElementChild);
+}
+
+function updateProgress() {
+  const answered = Object.keys(answers).length;
+  const total = questions.length;
+  document.getElementById("progLabel").textContent = `${answered} / ${total}`;
+  document.getElementById("progFill").style.width = total ? `${(answered / total) * 100}%` : "0%";
+  ["A", "B", "C", "D", "E"].forEach(k => {
+    const btn = document.getElementById("jump-" + k);
+    if (!btn) return;
+    const qs = questions.filter(q => q.sec === k);
+    const done = qs.length > 0 && qs.every(q => answers[q.id] !== undefined);
+    btn.classList.toggle("done", done);
+  });
+}
+
+function updateWordCount(key) {
+  const ta = document.getElementById("txt-" + key);
+  const badge = document.getElementById("wc-" + key);
+  if (!ta || !badge) return;
+  const n = countWords(ta.value);
+  badge.textContent = n;
+  badge.className = "wc-badge";
+  if (key === "summary") {
+    if (n >= 85 && n <= 115) badge.classList.add("ok");
+    else if (n > 0) badge.classList.add("warn");
+  } else if (n >= 8) {
+    badge.classList.add("ok");
+  }
+}
+
+/* =========================================================
+   RESULTS & REVIEW
+   ========================================================= */
+function finalizeExam() {
+  stopTimer();
+  submitted = true;
+  lastElapsed = Math.floor((Date.now() - startTimestamp) / 1000);
+
+  let score = 0;
+  questions.forEach(q => {
+    if (answers[q.id] === q.ans) score++;
+  });
+  lastAutoScore = score;
+  saveBest(score, questions.length);
+  updateBestBadge();
+
+  document.getElementById("examBar").classList.add("hidden");
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("resultsScreen").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  renderResults();
+}
+
+function renderResults() {
+  const total = questions.length;
+  const pct = total ? Math.round((lastAutoScore / total) * 100) : 0;
+  document.getElementById("kpiScore").textContent = `${lastAutoScore} / ${total}`;
+  document.getElementById("kpiPct").textContent = `${pct}%`;
+  document.getElementById("kpiTime").textContent = formatTime(lastElapsed);
+  updateCombinedScore();
+
+  const sections = [
+    { key: "A", name: "Section A — AWL 5B & 6A" },
+    { key: "B", name: "Section B — Research Report" },
+    { key: "C", name: "Section C — MLA Guidelines" },
+    { key: "D", name: "Section D — Source Credibility" },
+    { key: "E", name: "Section E — Reading" }
+  ];
+
+  document.getElementById("breakdownMount").innerHTML = sections.map(s => {
+    const qs = questions.filter(q => q.sec === s.key);
+    const got = qs.filter(q => answers[q.id] === q.ans).length;
+    const p = qs.length ? Math.round((got / qs.length) * 100) : 0;
+    const cls = p >= 80 ? "" : p >= 60 ? "mid" : "low";
+    return `<div class="bar-row">
+      <div class="bar-head"><span>${s.name}</span><span>${got} / ${qs.length} (${p}%)</span></div>
+      <div class="bar-track"><div class="bar-fill ${cls}" style="width:${p}%"></div></div>
+    </div>`;
+  }).join("");
+
+  renderReviewList();
+}
+
+function updateCombinedScore() {
+  const p = Number(document.getElementById("selfPara").value) || 0;
+  const s = Number(document.getElementById("selfSum").value) || 0;
+  document.getElementById("kpiTotal50").textContent = `${lastAutoScore + p + s} / 50`;
+}
+
+function renderReviewList() {
+  const letters = ["A", "B", "C", "D"];
+  let list = questions.slice();
+  if (currentFilter === "wrong") list = list.filter(q => answers[q.id] !== q.ans);
+  else if (currentFilter === "flagged") list = list.filter(q => !!flagged[q.id]);
+
+  let html = "";
+  if (list.length === 0) {
+    html = `<div class="card" style="text-align:center;color:var(--muted);">No questions match this filter.</div>`;
+  } else {
+    html = list.map(q => {
+      const picked = answers[q.id];
+      const ok = picked === q.ans;
+      return `<div class="q-card ${ok ? "correct" : "wrong"}">
+        <div class="q-top">
+          <span class="q-num">${q.id + 1}</span>
+          <div class="q-text">${escapeHtml(q.q)}</div>
+          <span class="sec-badge ltr">${q.sec}</span>
+        </div>
+        <div class="opts-list">
+          ${q.opts.map((opt, idx) => {
+            let cls = "opt-item";
+            if (idx === q.ans) cls += " is-correct";
+            else if (picked === idx && idx !== q.ans) cls += " is-wrong";
+            return `<div class="${cls}" style="cursor:default;">
+              <span class="opt-letter">${letters[idx]}.</span>
+              <span>${escapeHtml(opt)}${idx === q.ans ? " ✓" : picked === idx ? " ✗" : ""}</span>
+            </div>`;
+          }).join("")}
+        </div>
+        <div class="exp-box">${ok ? "✓ " : "✗ "}${escapeHtml(q.exp || "")}</div>
+      </div>`;
+    }).join("");
+  }
+
+  // Always show Writing comparison below review
+  html += `<div class="card">
+    <h3 style="margin:0 0 12px;color:var(--primary);">Writing Review & Model Answers</h3>
+    ${["p1", "p2", "summary"].map((k) => {
+      const label = k === "p1" ? "Paraphrase 1" : k === "p2" ? "Paraphrase 2" : "Summary (~100 words)";
+      const model = WRITING_PROMPTS[k].model;
+      return `<div class="writing-card">
+        <strong>${label}</strong>
+        <div style="margin:6px 0;font-size:0.88rem;color:var(--muted);">Your answer (${countWords(writingText[k] || "")} words):</div>
+        <div class="orig-quote">${escapeHtml(writingText[k] || "— (No answer written)")}</div>
+        <div class="model-box"><strong>Model Answer:</strong><br>${escapeHtml(model)}</div>
+      </div>`;
+    }).join("")}
+  </div>`;
+
+  document.getElementById("reviewMount").innerHTML = html;
+}
+
+/* =========================================================
+   MODALS
+   ========================================================= */
+function openConfirmModal() {
+  const unanswered = questions.length - Object.keys(answers).length;
+  const flaggedCount = Object.values(flagged).filter(Boolean).length;
+  document.getElementById("cmBody").textContent =
+    `You answered ${Object.keys(answers).length} of ${questions.length} questions. Unanswered: ${unanswered}, Flagged: ${flaggedCount}. Submit now?`;
+  document.getElementById("confirmModal").classList.remove("hidden");
+}
+
+function openNavModal() {
+  const grid = document.getElementById("navGrid");
+  grid.innerHTML = questions.map(q => {
+    let cls = "nav-cell";
+    if (flagged[q.id]) cls += " flg";
+    else if (answers[q.id] !== undefined) cls += " ans";
+    return `<button type="button" class="${cls}" data-goto="${q.id}">${q.id + 1}</button>`;
+  }).join("");
+  document.getElementById("navModal").classList.remove("hidden");
+}
+
+/* =========================================================
+   LANGUAGE
+   ========================================================= */
+function applyLang() {
+  const d = I18N.en;
+  document.documentElement.lang = "en";
+  document.documentElement.dir = "ltr";
+  Object.keys(d).forEach(k => {
+    const el = document.getElementById(k);
+    if (!el) return;
+    if (k === "bpNote") el.innerHTML = d[k];
+    else el.textContent = d[k];
+  });
+  updateBestBadge();
+  if (mode === "practice" && !document.getElementById("examScreen").classList.contains("hidden")) {
+    document.getElementById("timerChip").textContent = d.practiceNoTimer;
+  }
+}
+
+/* =========================================================
+   EVENT LISTENERS
+   ========================================================= */
+// English-only build
+
+document.querySelectorAll(".mode-card").forEach(btn => {
+  btn.addEventListener("click", () => {
+    mode = btn.dataset.mode;
+    document.querySelectorAll(".mode-card").forEach(b => b.classList.toggle("active", b === btn));
+  });
+});
+
+document.getElementById("startBtn").addEventListener("click", () => {
+  answers = {};
+  checked = {};
+  flagged = {};
+  submitted = false;
+  writingText = { p1: "", p2: "", summary: "" };
+  modelShown = { p1: false, p2: false, summary: false };
+  prepareQuestions();
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("resultsScreen").classList.add("hidden");
+  document.getElementById("examBar").classList.remove("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  renderExam();
+  startTimer();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("examScreen").addEventListener("click", (e) => {
+  const lbl = e.target.closest(".opt-item");
+  if (lbl && lbl.dataset.qid !== undefined) {
+    const qid = Number(lbl.dataset.qid);
+    const oid = Number(lbl.dataset.oid);
+    answers[qid] = oid;
+    // Update selected styles smoothly
+    const card = document.getElementById("qcard-" + qid);
+    if (card) {
+      card.querySelectorAll(".opt-item").forEach(o => {
+        const isSel = Number(o.dataset.oid) === oid;
+        o.classList.toggle("selected", isSel);
+        const inp = o.querySelector("input");
+        if (inp) inp.checked = isSel;
+      });
+    }
+    updateProgress();
+    return;
+  }
+
+  const flagBtn = e.target.closest("[data-flag]");
+  if (flagBtn) {
+    const qid = Number(flagBtn.dataset.flag);
+    flagged[qid] = !flagged[qid];
+    rerenderSingleQuestion(qid);
+    return;
+  }
+
+  const chkBtn = e.target.closest("[data-check]");
+  if (chkBtn) {
+    const qid = Number(chkBtn.dataset.check);
+    if (answers[qid] === undefined) {
+      showToast(lang === "ar" ? "Select an option first" : "Select an option first");
+      return;
+    }
+    checked[qid] = true;
+    rerenderSingleQuestion(qid);
+    return;
+  }
+
+  const modBtn = e.target.closest("[data-model]");
+  if (modBtn) {
+    const key = modBtn.dataset.model;
+    modelShown[key] = !modelShown[key];
+    document.getElementById("model-" + key).classList.toggle("hidden", !modelShown[key]);
+    modBtn.textContent = modelShown[key] ? I18N.en.hideModel : I18N.en.showModel;
+  }
+});
+
+document.getElementById("examScreen").addEventListener("input", (e) => {
+  if (e.target.id && e.target.id.startsWith("txt-")) {
+    const key = e.target.id.replace("txt-", "");
+    writingText[key] = e.target.value;
+    updateWordCount(key);
+  }
+});
+
+document.getElementById("secJumps").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-jump]");
+  if (!b) return;
+  const target = document.getElementById(b.dataset.jump);
+  if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+document.getElementById("submitBtn").addEventListener("click", openConfirmModal);
+document.getElementById("submitBtnBottom").addEventListener("click", openConfirmModal);
+document.getElementById("cmCancel").addEventListener("click", () => document.getElementById("confirmModal").classList.add("hidden"));
+document.getElementById("cmConfirm").addEventListener("click", () => {
+  document.getElementById("confirmModal").classList.add("hidden");
+  finalizeExam();
+});
+
+document.getElementById("navBtn").addEventListener("click", openNavModal);
+document.getElementById("nmClose").addEventListener("click", () => document.getElementById("navModal").classList.add("hidden"));
+document.getElementById("navGrid").addEventListener("click", (e) => {
+  const cell = e.target.closest("[data-goto]");
+  if (!cell) return;
+  document.getElementById("navModal").classList.add("hidden");
+  const target = document.getElementById("qcard-" + cell.dataset.goto);
+  if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+document.getElementById("selfPara").addEventListener("change", updateCombinedScore);
+document.getElementById("selfSum").addEventListener("change", updateCombinedScore);
+
+document.querySelectorAll(".f-pill").forEach(pill => {
+  pill.addEventListener("click", () => {
+    currentFilter = pill.dataset.filter;
+    document.querySelectorAll(".f-pill").forEach(p => p.classList.toggle("active", p === pill));
+    renderReviewList();
+  });
+});
+
+document.getElementById("retakeBtn").addEventListener("click", () => {
+  document.getElementById("resultsScreen").classList.add("hidden");
+  document.getElementById("startScreen").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("copyScoreBtn").addEventListener("click", () => {
+  const p = Number(document.getElementById("selfPara").value) || 0;
+  const s = Number(document.getElementById("selfSum").value) || 0;
+  const pct = Math.round((lastAutoScore / questions.length) * 100);
+  const text = `ENGL 102 Mock Exam Result\nMCQ: ${lastAutoScore}/${questions.length} (${pct}%)\nWriting self-score: ${p + s}/8\nTotal: ${lastAutoScore + p + s}/50\nTime: ${formatTime(lastElapsed)}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(I18N.en.copied)).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+});
+
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+  showToast(I18N.en.copied);
+}
+
+// Init
+applyLang();
+</script>
+</body>
+</html>
